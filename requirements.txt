@@ -1,1 +1,5 @@
-
+torch==2.5.1
+transformers==4.47.0
+datasets==2.19.1
+accelerate==1.0.1
+lm_eval==0.4.9
