@@ -87,7 +87,7 @@ This step enables attentions to be returned/collected in both **inference** and 
 +     dtype=self.softmax_dtype,
 + )
 ```
-#### 3.3 Generation path: collect attentions in _model_generate
+#### 3.3 `_model_generate`: collect attentions before returning
 ```diff
 + # NEW: collect attentions during generation
 + aattentions = self.model(
