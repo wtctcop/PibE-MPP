@@ -13,8 +13,9 @@ To ensure the model returns attention matrices (`attentions`) during inference/e
 - Location: `_create_model`, where the model is loaded via `self._model = self.AUTO_MODEL_CLASS.from_pretrained(...)`
 - Change: Insert `output_attentions=True` into the `from_pretrained(...)` argument list
 
-Example:
+Example (diff):
 
+```diff
 self._model = self.AUTO_MODEL_CLASS.from_pretrained(
     pretrained,
     revision=revision,
@@ -26,5 +27,4 @@ self._model = self.AUTO_MODEL_CLASS.from_pretrained(
     quantization_config=quantization_config,
     **model_kwargs,
 )
-
 
