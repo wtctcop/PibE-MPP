@@ -118,7 +118,7 @@ Apply the same patch at both locations (right after `aattentions` is available):
 + mean_vector = final_layers_aattentions[:, :, -1, :].mean(dim=1).squeeze(0)
 + all_vectors = final_layers_aattentions[:, :, -1, :].squeeze(0)
 + print(all_vectors.shape, mean_vector.shape)
-+ save_dir = "/path/to/save_dir"  # anonymized path
++ save_dir = "/path/to/..." 
 + torch.save(all_vectors, f"{save_dir}/all_vectors_%s.pt" % self.evaluation_name)
 + torch.save(mean_vector, f"{save_dir}/mean_vector_%s.pt" % self.evaluation_name)
 + exit()
