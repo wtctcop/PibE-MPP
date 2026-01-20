@@ -195,8 +195,14 @@ Run the final scripts:
 - `PibE_MPP_Math.py`
 - `PibE_MPP_Code.py`
 
-**Note:** Baseline (no-masking) performance can also be obtained by running the same three final scripts.  
+**Note:** 
+
+Baseline (no-masking) performance can also be obtained by running the same three final scripts.  
 However, you must comment out/disable the code patches added in **3.3** and **3.4** (i.e., do not load `mask_config_all.json` and do not apply masking to `attn_weights`).
+
+The random-masking experiment can be performed by running `PibE_MPP_General.py`. In this setting, replace `mask_config_all.json` used in **3.3** with `random_mask_config_all.json`. This file contains masking head indices randomly generated based on the number of attention heads in the model’s last layer.  
+If needed, we can provide additional details such as the random seed and other experimental settings.
+
 
 
 
