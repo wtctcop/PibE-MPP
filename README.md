@@ -195,6 +195,8 @@ Run the final scripts:
 - `PibE_MPP_Math.py`
 - `PibE_MPP_Code.py`
 
+**Note:** Baseline (no-masking) performance can also be obtained by running the same three final scripts.  
+However, you must comment out/disable the code patches added in **3.3** and **3.4** (i.e., do not load `mask_config_all.json` and do not apply masking to `attn_weights`).
 
 
 
