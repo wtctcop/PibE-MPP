@@ -105,7 +105,7 @@ This step enables attentions to be returned/collected in both **inference** and 
 
 ## Execution
 
-### Step 1: Multi-task Fusion Feature Extraction
+### Step 1: Multi-task Fusion Feature Extraction *(corresponds to Section 3.2 of the paper)*
 
 This step appends a code patch in `lm_eval/models/huggingface.py` after `aattentions` is obtained, in order to extract the final-layer attention features and save them as `.pt` files. After saving, the process is terminated via `exit()`.
 
