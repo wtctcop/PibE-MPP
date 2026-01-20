@@ -136,4 +136,63 @@ Notes:
 
 Run `candidate_combo_axisvar_selection.ipynb` to obtain the adaptive masking target indices (attention head indices).
 
+### Step 3: Apply the adaptive masking targets (attention head indices) during inference/generation
+
+#### 3.1 Comment out the “feature extraction patch”
+Comment out the entire patch added in Step 1 that saves `all_vectors/mean_vector` and calls `exit()`, so that `lm-eval` runs with the normal inference/generation logic (no feature dumping).
+
+#### 3.2 Fix generation length: use `max_new_tokens` in `_model_generate` (`huggingface.py`)
+To avoid length mismatch issues between `max_new_tokens` and `max_length` (when `context` is included), modify the generation call as follows:
+```diff
+ return self.model.generate(
+     input_ids=context,
+-    max_length=max_length,
++    max_new_tokens=max_length - context.shape[1],
+     stopping_criteria=stopping_criteria,
+     pad_token_id=self.tokenizer.pad_token_id,
+     use_cache=True,
+     **generation_kwargs,
+ )
+```
+
+
+#### 3.3 Load adaptive masking head indices in `LlamaAttention` / `Qwen2Attention` (anonymized path)
+
+In `modeling_llama.py` (`LlamaAttention.__init__`) and `modeling_qwen2.py` (`Qwen2Attention.__init__`), after initializing `self.config` / `self.layer_idx`, add:
+```diff
++ self.mask_heads = None
++ if self.evaluation_name is not None:
++     config_path = "/path/to/.../mask_config_all.json"  # anonymized path
++     if os.path.exists(config_path):
++         with open(config_path, "r") as f:
++             mask_config = json.load(f)
++             if self.evaluation_name in mask_config:
++                self.mask_heads = mask_config[self.evaluation_name]
+```
+
+#### 3.4 Apply attention-head masking at the last layer (`layer_idx`)
+
+Insert the masking logic in `forward()` right after the following lines:
+
+- `attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query_states.dtype)`
+- `attn_weights = nn.functional.dropout(attn_weights, p=self.attention_dropout, training=self.training)`
+
+Then append the patch below (mask at the last layer; `NUM_LAYERS` is the total number of layers of the model):
+```diff
++ if self.layer_idx == NUM_LAYERS - 1:
++    if self.mask_heads is not None:
++       for head_idx in self.mask_heads:
++            attn_weights[:, head_idx, :, :] = 0
++    else:
++        attn_weights[:, :, :, :] = 0
+```
+
+#### 3.5 Run the final PibE-MPP scripts
+
+Run the final scripts (e.g.):
+
+- `PibE_MPP_General.py` (and the Math / Coder variants if applicable)
+
+
+
 
