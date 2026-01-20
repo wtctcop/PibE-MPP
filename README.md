@@ -48,4 +48,56 @@ Command change (diff to mark the newly added argument):
 
 **Requirement:** evaluation_name must be correctly received in the following locations (for subsequent multi-task fusion and fast masking logic): - File: lm_eval/models/huggingface.py - Locations: _create_model, _loglikelihood_tokens, _model_generate - File: modeling_llama.py - Location: LlamaAttention - File: modeling_qwen2.py - Location: Qwen2Attention
 
+### Step 3: Return and collect attentions in `lm_eval/models/huggingface.py`
+
+This step enables attentions to be returned/collected in both **inference** and **generation** paths by modifying `lm_eval/models/huggingface.py`.
+
+#### 3.1 Inference path: return `(logits, attentions)` in `_model_call` (under `torch.no_grad()`)
+```diff
+ with torch.no_grad():
+     if attn_mask is not None or labels is not None:
+         assert attn_mask is not None and labels is not None
+         assert self.AUTO_MODEL_CLASS == transformers.AutoModelForSeq2SeqLM
+         return self.model(
+             input_ids=inps, attention_mask=attn_mask, labels=labels
+         ).logits
+     else:
+         assert self.AUTO_MODEL_CLASS in (
+             transformers.AutoModelForCausalLM,
+             transformers.AutoModelForVision2Seq,
+         )
+-        return self.model(inps).logits
++        # NEW: return both logits and attentions (single forward pass)
++        out = self.model(inps)
++        return out.logits, out.attentions
+```
+
+#### 3.2 Update _loglikelihood_tokens: unpack logits/attentions from _model_call
+```diff
+- multi_logits = F.log_softmax(
+-     self._model_call(batched_inps, **call_kwargs),
+-     dim=-1,
+-     dtype=self.softmax_dtype,
+- )
++ # NEW: unpack (logits, attentions)
++ llogits, aattentions = self._model_call(batched_inps, **call_kwargs)
++ multi_logits = F.log_softmax(
++     llogits,
++     dim=-1,
++     dtype=self.softmax_dtype,
++ )
+```
+#### 3.3 Generation path: collect attentions in _model_generate
+```diff
++ # NEW: collect attentions during generation
++ aattentions = self.model(
++     input_ids=context,
++     max_length=max_length,
++     stopping_criteria=stopping_criteria,
++     pad_token_id=self.tokenizer.pad_token_id,
++     use_cache=True,
++     **generation_kwargs,
++ ).attentions
+```
+
 
