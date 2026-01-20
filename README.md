@@ -132,4 +132,5 @@ Notes:
 - These scripts support multiple model variants, including general LLMs and domain-specific models (e.g., **Math** / **Coder**).
 - Open the corresponding script in **VSCode** and click **Run** (top-right) to execute.
 
+### Step 2: Generate candidate combinations and select a combination based on axis-variance minimization
 
