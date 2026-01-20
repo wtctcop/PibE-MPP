@@ -134,3 +134,6 @@ Notes:
 
 ### Step 2: Generate candidate combinations and select a combination based on axis-variance minimization
 
+Run `candidate_combo_axisvar_selection.ipynb` to obtain the adaptive masking target indices (attention head indices).
+
+
