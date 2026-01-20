@@ -162,7 +162,7 @@ In `modeling_llama.py` (`LlamaAttention.__init__`) and `modeling_qwen2.py` (`Qwe
 ```diff
 + self.mask_heads = None
 + if self.evaluation_name is not None:
-+     config_path = "/path/to/.../mask_config_all.json"  # anonymized path
++     config_path = "/path/to/.../mask_config_all.json" 
 +     if os.path.exists(config_path):
 +         with open(config_path, "r") as f:
 +             mask_config = json.load(f)
@@ -191,7 +191,9 @@ Then append the patch below (mask at the last layer; `NUM_LAYERS` is the total n
 
 Run the final scripts (e.g.):
 
-- `PibE_MPP_General.py` (and the Math / Coder variants if applicable)
+- `PibE_MPP_General.py`
+- `PibE_MPP_Math.py`
+- `PibE_MPP_Code.py`
 
 
 
