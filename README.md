@@ -103,4 +103,25 @@ This step enables attentions to be returned/collected in both **inference** and 
 + ).attentions
 ```
 
+## Execution
+
+### Step 1: Multi-task Fusion Feature Extraction
+
+This step appends a code patch in `lm_eval/models/huggingface.py` after `aattentions` is obtained, in order to extract the final-layer attention features and save them as `.pt` files. After saving, the process is terminated via `exit()`.
+
+Apply the same patch at both locations (right after `aattentions` is available):
+- `_loglikelihood_tokens`: after `llogits, aattentions = self._model_call(batched_inps, **call_kwargs)`
+- `_model_generate`: after `aattentions = self.model(...).attentions`
+
+```diff
++ final_layers_aattentions = aattentions[-1]
++ mean_vector = final_layers_aattentions[:, :, -1, :].mean(dim=1).squeeze(0)
++ all_vectors = final_layers_aattentions[:, :, -1, :].squeeze(0)
++ print(all_vectors.shape, mean_vector.shape)
++ save_dir = "/path/to/save_dir"  # anonymized path
++ torch.save(all_vectors, f"{save_dir}/all_vectors_%s.pt" % self.evaluation_name)
++ torch.save(mean_vector, f"{save_dir}/mean_vector_%s.pt" % self.evaluation_name)
++ exit()
+```
+
 
