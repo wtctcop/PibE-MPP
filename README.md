@@ -123,9 +123,13 @@ Apply the same patch at both locations (right after `aattentions` is available):
 + torch.save(mean_vector, f"{save_dir}/mean_vector_%s.pt" % self.evaluation_name)
 + exit()
 ```
-Then run the feature extraction script:
-- `fusion_feature_obtain.py`
+Then run the feature extraction scripts:
+- `scripts/Fusion_Feature_Extraction_General.py`
+- `scripts/Fusion_Feature_Extraction_Math.py`
+- `scripts/Fusion_Feature_Extraction_Code.py`
 
 Notes:
-- This script supports multiple model variants, including general LLMs and domain-specific models (e.g., **Math** / **Coder**).
+- These scripts support multiple model variants, including general LLMs and domain-specific models (e.g., **Math** / **Coder**).
+- Open the corresponding script in **VSCode** and click **Run** (top-right) to execute.
+
 
