@@ -27,6 +27,7 @@ self._model = self.AUTO_MODEL_CLASS.from_pretrained(
     quantization_config=quantization_config,
     **model_kwargs,
 )
+``` 
 
 ### Step 2: Multi-task fusion features & fast multi-task masking (`evaluation_name`)
 An additional task identifier `evaluation_name` is required when running evaluation (kept consistent with the task name).
@@ -43,6 +44,7 @@ Command change (diff to mark the newly added argument):
      "--batch_size", "1",
      "--output_path", "./%s/%s.json" % (cal, i),
  ]
+``` 
 
 **Requirement:** evaluation_name must be correctly received in the following locations (for subsequent multi-task fusion and fast masking logic): - File: lm_eval/models/huggingface.py - Locations: _create_model, _loglikelihood_tokens, _model_generate - File: modeling_llama.py - Location: LlamaAttention - File: modeling_qwen2.py - Location: Qwen2Attention
 
