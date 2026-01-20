@@ -134,9 +134,9 @@ Notes:
 
 ### Step 2: Generate candidate combinations and select a combination based on axis-variance minimization
 
-Run `candidate_combo_axisvar_selection.ipynb` to obtain the adaptive masking target indices (attention head indices).
+Run `candidate_combo_axisvar_selection.ipynb` to obtain the PibE masking target indices (attention head indices).
 
-### Step 3: Apply the adaptive masking targets (attention head indices) during inference/generation
+### Step 3: Apply the PibE masking targets (attention head indices) during inference/generation
 
 #### 3.1 Comment out the “feature extraction patch”
 Comment out the entire patch added in Step 1 that saves `all_vectors/mean_vector` and calls `exit()`, so that `lm-eval` runs with the normal inference/generation logic (no feature dumping).
@@ -156,7 +156,7 @@ To avoid length mismatch issues between `max_new_tokens` and `max_length` (when 
 ```
 
 
-#### 3.3 Load adaptive masking head indices in `LlamaAttention` / `Qwen2Attention` (anonymized path)
+#### 3.3 Load PibE masking head indices in `LlamaAttention` / `Qwen2Attention`
 
 In `modeling_llama.py` (`LlamaAttention.__init__`) and `modeling_qwen2.py` (`Qwen2Attention.__init__`), after initializing `self.config` / `self.layer_idx`, add:
 ```diff
