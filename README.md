@@ -189,7 +189,7 @@ Then append the patch below (mask at the last layer; `NUM_LAYERS` is the total n
 
 #### 3.5 Run the final PibE-MPP scripts
 
-Run the final scripts (e.g.):
+Run the final scripts:
 
 - `PibE_MPP_General.py`
 - `PibE_MPP_Math.py`
