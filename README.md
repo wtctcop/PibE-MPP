@@ -72,7 +72,9 @@ This step enables attentions to be returned/collected in both **inference** and 
 +        return out.logits, out.attentions
 ```
 
-#### 3.2 Update _loglikelihood_tokens: unpack logits/attentions from _model_call
+#### 3.2 **`_loglikelihood_tokens`**: unpack **(logits, attentions)** from **`_model_call`**
+
+
 ```diff
 - multi_logits = F.log_softmax(
 -     self._model_call(batched_inps, **call_kwargs),
@@ -87,7 +89,8 @@ This step enables attentions to be returned/collected in both **inference** and 
 +     dtype=self.softmax_dtype,
 + )
 ```
-#### 3.3 `_model_generate`: collect attentions before returning
+
+#### 3.3 **`_model_generate`**: collect **attentions** before returning
 ```diff
 + # NEW: collect attentions during generation
 + aattentions = self.model(
